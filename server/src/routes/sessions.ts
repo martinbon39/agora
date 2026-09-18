@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { config } from "../config.js";
-import { projectSettings, sessions, type SessionRow } from "../db.js";
+import { projectSettings, projects as registry, sessions, type SessionRow } from "../db.js";
 import * as tmux from "../tmux.js";
 import { bridgeSession } from "../ptyBridge.js";
 import { writeHookSettings, removeHookSettings } from "../claudeHooks.js";
@@ -418,9 +418,24 @@ export async function sessionRoutes(app: FastifyInstance) {
     // next to everybody's state. The old guard also let an EXPLICIT
     // projectPath resolve to $HOME via `..`, because it accepted any cwd
     // equal to the home dir.
-    const cwd = body.projectPath
-      ? path.resolve(config.projectsDir, body.projectPath)
-      : path.resolve(config.projectsDir);
+    // The web client sends the project's NAME (Composer, CanvasView), but since
+    // tenants got a workspace each, projects live at <projectsDir>/<slug>/<name>,
+    // so a plain resolve against projectsDir misses them. Ask the registry first:
+    // a name matches one of the caller's own projects, an absolute path matches
+    // a registered row. Fall back to the old relative resolution otherwise.
+    const owned = req.authUser && !req.authUser.viaLink ? registry.forOwner(req.authUser.email) : [];
+    const byName = body.projectPath ? owned.find((p) => p.name === body.projectPath) : undefined;
+    const byPath =
+      body.projectPath && path.isAbsolute(body.projectPath)
+        ? registry.get(path.resolve(body.projectPath))
+        : undefined;
+    const cwd = byName
+      ? byName.path
+      : byPath
+        ? byPath.path
+        : body.projectPath
+          ? path.resolve(config.projectsDir, body.projectPath)
+          : path.resolve(config.projectsDir);
     if (!withinRoot(config.projectsDir, cwd)) {
       return reply.code(400).send({ error: "projectPath must stay under the projects dir" });
     }
