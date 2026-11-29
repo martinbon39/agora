@@ -164,7 +164,7 @@ export function Dock({
                 <Bot className="size-3.5 text-foreground" /> Agents
               </MenuSubTrigger>
               <MenuSubPopup>
-                {(["claude", "codex", "opencode", "gemini"] as const).map((h) => (
+                {(["claude", "codex", "opencode", "gemini", "devin"] as const).map((h) => (
                   <MenuItem key={h} onClick={() => onNewSession(h)}>
                     <HarnessIcon harness={h} size={14} /> {h === "claude" ? "Claude Code" : h}
                   </MenuItem>

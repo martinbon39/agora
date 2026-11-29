@@ -1341,6 +1341,11 @@ function CanvasInner(
                   run: () => menuSession("gemini"),
                 },
                 {
+                  icon: <HarnessIcon harness="devin" size={14} />,
+                  label: "New Devin",
+                  run: () => menuSession("devin"),
+                },
+                {
                   icon: <SquareTerminal className="size-3.5 text-muted-foreground" />,
                   label: "New terminal",
                   run: () => menuSession("shell"),

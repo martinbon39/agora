@@ -41,7 +41,7 @@ export function sandboxMode(): SandboxMode {
 function harnessPaths(): string[] {
   const home = os.homedir();
   const out = new Set<string>([path.join(home, ".local", "bin")]);
-  for (const bin of ["claude", "codex", "opencode", "gemini", "agora"]) {
+  for (const bin of ["claude", "codex", "opencode", "gemini", "devin", "agora"]) {
     const link = path.join(home, ".local", "bin", bin);
     try {
       out.add(path.dirname(fs.realpathSync(link)));

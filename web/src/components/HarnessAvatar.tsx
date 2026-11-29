@@ -9,6 +9,7 @@ const HARNESS_BG: Record<string, string> = {
   codex: "bg-stone-500/10 text-foreground",
   opencode: "bg-stone-500/10 text-foreground",
   gemini: "bg-blue-500/10",
+  devin: "bg-emerald-500/10 text-foreground",
 };
 
 const STATUS_COLOR: Record<Session["agent_state"], string> = {
@@ -61,5 +62,5 @@ export function HarnessAvatar({
   );
 }
 
-export const HARNESSES = ["claude", "shell", "codex", "opencode", "gemini"];
+export const HARNESSES = ["claude", "shell", "codex", "opencode", "gemini", "devin"];
 export { HARNESS_BG };
