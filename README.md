@@ -90,7 +90,7 @@ instantly to sessions that are already open.
 
 ### Any engine, per session
 
-`claude`, `codex`, `opencode`, `gemini`, or a plain `shell`. Anything else works
+`claude`, `codex`, `opencode`, `gemini`, `devin`, or a plain `shell`. Anything else works
 by passing an explicit command. Each session picks its own, so a Codex session
 and a Claude session sit side by side on the same canvas.
 

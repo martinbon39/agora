@@ -45,6 +45,7 @@ const HARNESS_COMMANDS: Record<string, string> = {
   codex: "codex",
   opencode: "opencode",
   gemini: "gemini",
+  devin: "devin",
   shell: process.env.SHELL ?? "bash",
 };
 
